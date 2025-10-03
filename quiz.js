@@ -1,22 +1,30 @@
-const checkAnswer = () => {
-    const correctAnswer = '4';
-    
-    // Add safety check for no selection
-    const selectedAnswer = document.querySelector('input[name="quiz"]:checked');
-    
-    if (!selectedAnswer) {
-        document.querySelector('#feedback').innerHTML = "Please select an answer!";
-        return;
-    }
-    
-    const userAnswer = selectedAnswer.value;
+// quiz.js
+document.addEventListener('DOMContentLoaded', () => {
+  const correctAnswer = '4';
+  const submitButton = document.getElementById('submit-answer');
+  const feedbackDiv = document.getElementById('feedback');
 
-    if(userAnswer === correctAnswer) {
-        document.querySelector('#feedback').innerHTML = "Correct! Well done.";
+  function checkAnswer() {
+    const selected = document.querySelector('input[name="quiz"]:checked');
+
+    if (!selected) {
+      feedbackDiv.textContent = 'Please select an answer!';
+      return;
+    }
+
+    const userAnswer = selected.value;
+
+    if (userAnswer === correctAnswer) {
+      feedbackDiv.textContent = 'Correct! Well done.';
     } else {
-        document.querySelector('#feedback').innerHTML = "That's incorrect. Try again!";
+      feedbackDiv.textContent = "That's incorrect. Try again!";
     }
-}
+  }
 
-const click = document.getElementById('submit-answer');
-click.addEventListener('click', checkAnswer)
+  // ensure element exists before adding listener
+  if (submitButton) {
+    submitButton.addEventListener('click', checkAnswer);
+  } else {
+    console.error('Submit button not found (#submit-answer).');
+  }
+});
