@@ -11,11 +11,12 @@ const checkAnswer = () => {
     
     const userAnswer = selectedAnswer.value;
 
-    if(userAnswer == correctAnswer) {
+    if(userAnswer === correctAnswer) {
         document.querySelector('#feedback').innerHTML = "Correct! Well done.";
     } else {
         document.querySelector('#feedback').innerHTML = "That's incorrect. Try again!";
     }
 }
 
-document.getElementById('submit-answer').addEventListener('click', checkAnswer);
+const click = document.getElementById('submit-answer');
+click.addEventListener('click', checkAnswer)
