@@ -1,13 +1,21 @@
 const checkAnswer = () => {
     const correctAnswer = '4';
+    
+    // Add safety check for no selection
+    const selectedAnswer = document.querySelector('input[name="quiz"]:checked');
+    
+    if (!selectedAnswer) {
+        document.querySelector('#feedback').innerHTML = "Please select an answer!";
+        return;
+    }
+    
+    const userAnswer = selectedAnswer.value;
 
-    const userAnswer = document.querySelector('input[name = quiz]:checked').value;
-
-    if(userAnswer === correctAnswer) {
-        document.querySelector('#feedback').innerHTML = "Correct! Well done."
+    if(userAnswer == correctAnswer) {
+        document.querySelector('#feedback').innerHTML = "Correct! Well done.";
     } else {
-        document.querySelector('#feedback').innerHTML = "That's incorrect. Try again!"
+        document.querySelector('#feedback').innerHTML = "That's incorrect. Try again!";
     }
 }
 
-document.getElementById('submit-answer').addEventListener('click', checkAnswer)
+document.getElementById('submit-answer').addEventListener('click', checkAnswer);
